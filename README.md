@@ -109,6 +109,39 @@ export default [
 
 The preset owns the plugins and their wiring: `@eslint/js`, `typescript-eslint`, `@eslint-react`, `eslint-plugin-react-hooks` (with the compiler rules authoritative), `eslint-plugin-react-refresh`, `eslint-plugin-react-you-might-not-need-an-effect`, `eslint-plugin-tailwindcss`, `@eslint-community/eslint-plugin-eslint-comments` and `eslint-config-prettier`. Consumers drop those dependencies and Renovate bumps them here.
 
+### Opt-in ESLint entries
+
+Four entries cover the rules that only some projects want. Each returns a flat-config array to append after `llfunnelPreset`; every entry sets its own `files`, so it still applies when the preset is narrower.
+
+```js
+import {
+  llfunnelNoAsyncThunk,
+  llfunnelNoRawLocator,
+  llfunnelPlaywrightFixture,
+  llfunnelPreset,
+  llfunnelSonner,
+} from '@jcardosokm/llfunnel'
+
+export default [
+  ...llfunnelPreset({
+    files: ['src/**/*.{ts,tsx}'],
+    tailwindCss: 'src/index.css',
+    tsconfigRootDir: import.meta.dirname,
+  }),
+  ...llfunnelSonner({ forbiddenToastPackages: ['notistack'] }),
+  ...llfunnelNoAsyncThunk(),
+  ...llfunnelPlaywrightFixture({ fixtureModule: './e2e/fixtures' }),
+  ...llfunnelNoRawLocator(),
+]
+```
+
+| Entry | Enforces | Options |
+|---|---|---|
+| `llfunnelSonner` | No `alert()`, `toast` imported only from `sonner`, `<Toaster />` only in the entry file | `entryFile`, `forbiddenToastPackages` |
+| `llfunnelNoAsyncThunk` | No `createAsyncThunk`; the slice migrates to RTK Query | `exemptFiles` |
+| `llfunnelPlaywrightFixture` | Specs import `test` and `expect` from the project fixture, not `@playwright/test` | `fixtureModule` (required), `specFiles`, `forbiddenModules` |
+| `llfunnelNoRawLocator` | Specs use role, label or test id locators instead of `page.locator()` | `specFiles`, `pageNames` |
+
 ### Stylelint
 
 ```json
