@@ -109,6 +109,33 @@ export default [
 
 The preset owns the plugins and their wiring: `@eslint/js`, `typescript-eslint`, `@eslint-react`, `eslint-plugin-react-hooks` (with the compiler rules authoritative), `eslint-plugin-react-refresh`, `eslint-plugin-react-you-might-not-need-an-effect`, `eslint-plugin-tailwindcss`, `@eslint-community/eslint-plugin-eslint-comments` and `eslint-config-prettier`. Consumers drop those dependencies and Renovate bumps them here.
 
+### Core rules
+
+The preset does not turn the llfunnel rules on. Add the core set after it:
+
+```js
+import { llfunnelCore, llfunnelPreset } from '@jcardosokm/llfunnel'
+
+export default [
+  ...llfunnelPreset({
+    tailwindCss: 'src/index.css',
+    tsconfigRootDir: import.meta.dirname,
+  }),
+  ...llfunnelCore(),
+]
+```
+
+`llfunnelCore` turns `llfunnel/no-tailwind-palette`, `llfunnel/no-dark-variant`, `llfunnel/no-rgba-or-important`, `llfunnel/no-hardcoded-text` and `llfunnel/no-fetch-in-effect` on at `error`. Override one rule's options under `rules`, keyed by rule name:
+
+```js
+llfunnelCore({
+  rules: {
+    noHardcodedText: { attributes: ['placeholder', 'title'], allowedText: '^(?:OK|\\P{L}+)$' },
+    noFetchInEffect: { clientNames: ['fetch', 'http'], hookNames: ['useEffect', 'useLayoutEffect'] },
+  },
+})
+```
+
 ### Stylelint
 
 ```json
