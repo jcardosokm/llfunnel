@@ -14,7 +14,7 @@
 >
     <testsuites>
         <testsuite name="rules">
-            <directory>tests/PHPStan/Rules</directory>
+            <directory>tests</directory>
         </testsuite>
     </testsuites>
     <source>
