@@ -49,6 +49,13 @@ const reactHooksAuthoritativeRules = Object.fromEntries(
   reactHooksAuthoritative.map((rule) => [`@eslint-react/${rule}`, 'off']),
 )
 
+export const baseRestrictedSyntax = [
+  {
+    selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+    message: 'Do not use dangerouslySetInnerHTML to prevent XSS vulnerabilities.',
+  },
+]
+
 export const llfunnelPreset = (options: PresetOptions): Config[] => {
   const files = options.files ?? ['**/*.{js,jsx,ts,tsx}']
   const tsFiles = options.tsFiles ?? files
@@ -91,13 +98,7 @@ export const llfunnelPreset = (options: PresetOptions): Config[] => {
         'react-refresh/only-export-components': [reactRefreshLevel, { allowConstantExport: true }],
         'no-unused-vars': 'off',
         'tailwindcss/no-custom-classname': 'off',
-        'no-restricted-syntax': [
-          'error',
-          {
-            selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
-            message: 'Do not use dangerouslySetInnerHTML to prevent XSS vulnerabilities.',
-          },
-        ],
+        'no-restricted-syntax': ['error', ...baseRestrictedSyntax],
       },
       settings: {
         tailwindcss: {
