@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Llfunnel\Tests\Unit\Fixture\TestClassCoversOneClass;
+
+use Acme\Fixture\TestClassCoversOneClass\Bar;
+use Acme\Fixture\TestClassCoversOneClass\Foo;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\TestCase;
+
+#[CoversClass(Foo::class)]
+#[CoversClass(Bar::class)]
+final class MultipleCoversClassTest extends TestCase
+{
+}

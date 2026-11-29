@@ -1,0 +1,14 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Llfunnel\Tests\Unit\Fixture\TestClassCoversOneClass;
+
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\TestCase;
+use stdClass;
+
+#[CoversClass(stdClass::class)]
+final class VendorTargetTest extends TestCase
+{
+}

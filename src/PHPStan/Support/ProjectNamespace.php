@@ -21,6 +21,11 @@ readonly class ProjectNamespace
         return $this->rootNamespace;
     }
 
+    public function testNamespace(): ?string
+    {
+        return $this->testNamespace;
+    }
+
     public function isProductionNamespace(?string $namespace): bool
     {
         if ($namespace === null || self::isWithin($namespace, $this->rootNamespace) === false) {

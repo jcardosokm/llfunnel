@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Llfunnel\Tests\Unit\Fixture\TestClassCoversOneClass;
+
+use Acme\Fixture\TestClassCoversOneClass\Foo;
+use Acme\Fixture\TestClassCoversOneClass\WrongPairCommandHandler;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\TestCase;
+
+#[CoversClass(WrongPairCommandHandler::class)]
+#[CoversClass(Foo::class)]
+final class WrongPairCommandHandlerTest extends TestCase
+{
+}

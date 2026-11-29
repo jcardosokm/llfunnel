@@ -1,0 +1,18 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Llfunnel\Tests\Unit\Fixture\TestClassCoversOneClass;
+
+use Acme\Fixture\TestClassCoversOneClass\ExtraCommand;
+use Acme\Fixture\TestClassCoversOneClass\ExtraCommandHandler;
+use Acme\Fixture\TestClassCoversOneClass\ExtraResult;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\TestCase;
+
+#[CoversClass(ExtraCommandHandler::class)]
+#[CoversClass(ExtraCommand::class)]
+#[CoversClass(ExtraResult::class)]
+final class ExtraCommandHandlerTest extends TestCase
+{
+}

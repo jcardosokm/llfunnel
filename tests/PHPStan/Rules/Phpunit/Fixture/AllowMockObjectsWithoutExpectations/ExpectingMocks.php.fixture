@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Llfunnel\Tests\Unit\Fixture\AllowMockObjectsWithoutExpectations;
+
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\TestCase;
+use stdClass;
+
+#[CoversNothing]
+final class ExpectingMocksTest extends TestCase
+{
+    public function testMockExpectation(): void
+    {
+        $mock = $this->createMock(stdClass::class);
+        $mock->expects(self::once())->method('getName');
+
+        self::assertInstanceOf(MockObject::class, $mock);
+    }
+}

@@ -1,0 +1,13 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Llfunnel\Tests\Unit\Fixture\AllowMockObjectsWithoutExpectations;
+
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations as AllowMocks;
+use PHPUnit\Framework\TestCase;
+
+#[AllowMocks]
+final class AliasedAttributeTest extends TestCase
+{
+}
