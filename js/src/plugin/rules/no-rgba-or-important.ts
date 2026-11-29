@@ -3,6 +3,7 @@ import { enclosingClassNameAttribute, isClassHelperArgument, stringValue } from 
 import { parseUtility } from '../lib/tokens.js'
 
 const RGBA = /\brgba\s*\(/
+const IMPORTANT = /!important\b/i
 
 export const noRgbaOrImportant = ESLintUtils.RuleCreator.withoutDocs({
   meta: {
@@ -23,6 +24,10 @@ export const noRgbaOrImportant = ESLintUtils.RuleCreator.withoutDocs({
       if (value === null) return
       if (RGBA.test(value)) {
         context.report({ node, messageId: 'rgba' })
+        return
+      }
+      if (IMPORTANT.test(value)) {
+        context.report({ node, messageId: 'important', data: { token: '!important' } })
         return
       }
       if (enclosingClassNameAttribute(node) === null && isClassHelperArgument(node) === false) return

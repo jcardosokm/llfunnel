@@ -1,0 +1,261 @@
+{
+  "base": "main",
+  "docs": {
+    "paths": [
+      ".ai/prgraph/**"
+    ],
+    "commands": []
+  },
+  "loops": {
+    "quick": {
+      "stages": {
+        "setup": {
+          "commands": []
+        },
+        "implement": {},
+        "cleanup": {
+          "steps": [
+            {
+              "name": "unslop",
+              "kind": "agent",
+              "prompt": "# Unslop the diff\n\n{{task}}\n\nClean the prose this branch adds against {{base}} (`git diff {{base}}...HEAD`): comments, docs, strings, commit-worthy text. Do not change behavior, do not touch code outside the diff, keep every test.\n\n{{brief}}\n\nRun the unslop skill over the diff. If it is not available here, apply its rules yourself: cut AI vocabulary, filler, em dashes, curly quotes, chatbot phrases, bold labels that restate their line and decorative emojis.\n\nDo not run auto-fixers, linters or test suites: the gates run them. Commit what changed as one Conventional Commit (`style: ...`). Nothing to clean means nothing to commit."
+            },
+            {
+              "name": "no-comments",
+              "kind": "agent",
+              "prompt": "# Remove the comments the diff adds\n\n{{task}}\n\nGo over the diff against {{base}} (`git diff {{base}}...HEAD`). Do not change behavior, do not touch code outside the diff, keep every test.\n\n{{brief}}\n\nRun the no-comments skill (comment-sicko) over the diff and fix its accepted findings. Unattended: when it offers to encode a constraint as a lint or a test, decline and delete the comment instead.\n\nIf the skill is not available here, apply its rule yourself: delete every comment the diff adds unless it explains a hack that is not clear from the code; never comment what the code already says.\n\nDo not run auto-fixers, linters or test suites: the gates run them. Commit what changed as one Conventional Commit (`style: ...` or `refactor: ...`). Nothing to clean means nothing to commit. Report how many comments you removed in \"removedComments\"."
+            }
+          ]
+        },
+        "gates": {
+          "maxFixes": 2,
+          "commands": []
+        },
+        "pr": {
+          "maxResolves": 2
+        },
+        "ci": {
+          "timeoutMin": 180,
+          "pollSec": 60,
+          "maxRounds": 3,
+          "maxReruns": 1,
+          "commands": []
+        },
+        "review": {
+          "maxRounds": 3,
+          "afterHumanChanges": false
+        },
+        "qa": {
+          "agent": true,
+          "maxRounds": 3,
+          "commands": []
+        },
+        "merge": {
+          "auto": false
+        },
+        "closeout": {
+          "commands": []
+        }
+      }
+    },
+    "bug": {
+      "stages": {
+        "setup": {
+          "commands": []
+        },
+        "diagnose": {
+          "maxRetries": 1
+        },
+        "implement": {},
+        "cleanup": {
+          "steps": [
+            {
+              "name": "unslop",
+              "kind": "agent",
+              "prompt": "# Unslop the diff\n\n{{task}}\n\nClean the prose this branch adds against {{base}} (`git diff {{base}}...HEAD`): comments, docs, strings, commit-worthy text. Do not change behavior, do not touch code outside the diff, keep every test.\n\n{{brief}}\n\nRun the unslop skill over the diff. If it is not available here, apply its rules yourself: cut AI vocabulary, filler, em dashes, curly quotes, chatbot phrases, bold labels that restate their line and decorative emojis.\n\nDo not run auto-fixers, linters or test suites: the gates run them. Commit what changed as one Conventional Commit (`style: ...`). Nothing to clean means nothing to commit."
+            },
+            {
+              "name": "no-comments",
+              "kind": "agent",
+              "prompt": "# Remove the comments the diff adds\n\n{{task}}\n\nGo over the diff against {{base}} (`git diff {{base}}...HEAD`). Do not change behavior, do not touch code outside the diff, keep every test.\n\n{{brief}}\n\nRun the no-comments skill (comment-sicko) over the diff and fix its accepted findings. Unattended: when it offers to encode a constraint as a lint or a test, decline and delete the comment instead.\n\nIf the skill is not available here, apply its rule yourself: delete every comment the diff adds unless it explains a hack that is not clear from the code; never comment what the code already says.\n\nDo not run auto-fixers, linters or test suites: the gates run them. Commit what changed as one Conventional Commit (`style: ...` or `refactor: ...`). Nothing to clean means nothing to commit. Report how many comments you removed in \"removedComments\"."
+            }
+          ]
+        },
+        "gates": {
+          "maxFixes": 2,
+          "commands": []
+        },
+        "pr": {
+          "maxResolves": 2
+        },
+        "ci": {
+          "timeoutMin": 180,
+          "pollSec": 60,
+          "maxRounds": 3,
+          "maxReruns": 1,
+          "commands": []
+        },
+        "review": {
+          "maxRounds": 3,
+          "afterHumanChanges": false
+        },
+        "qa": {
+          "agent": true,
+          "maxRounds": 3,
+          "commands": []
+        },
+        "merge": {
+          "auto": false
+        },
+        "closeout": {
+          "commands": []
+        }
+      }
+    },
+    "feature": {
+      "stages": {
+        "setup": {
+          "commands": []
+        },
+        "design": {
+          "maxUnits": 10,
+          "humanReview": true,
+          "mockups": false,
+          "graph": true
+        },
+        "implement": {},
+        "cleanup": {
+          "steps": [
+            {
+              "name": "unslop",
+              "kind": "agent",
+              "prompt": "# Unslop the diff\n\n{{task}}\n\nClean the prose this branch adds against {{base}} (`git diff {{base}}...HEAD`): comments, docs, strings, commit-worthy text. Do not change behavior, do not touch code outside the diff, keep every test.\n\n{{brief}}\n\nRun the unslop skill over the diff. If it is not available here, apply its rules yourself: cut AI vocabulary, filler, em dashes, curly quotes, chatbot phrases, bold labels that restate their line and decorative emojis.\n\nDo not run auto-fixers, linters or test suites: the gates run them. Commit what changed as one Conventional Commit (`style: ...`). Nothing to clean means nothing to commit."
+            },
+            {
+              "name": "no-comments",
+              "kind": "agent",
+              "prompt": "# Remove the comments the diff adds\n\n{{task}}\n\nGo over the diff against {{base}} (`git diff {{base}}...HEAD`). Do not change behavior, do not touch code outside the diff, keep every test.\n\n{{brief}}\n\nRun the no-comments skill (comment-sicko) over the diff and fix its accepted findings. Unattended: when it offers to encode a constraint as a lint or a test, decline and delete the comment instead.\n\nIf the skill is not available here, apply its rule yourself: delete every comment the diff adds unless it explains a hack that is not clear from the code; never comment what the code already says.\n\nDo not run auto-fixers, linters or test suites: the gates run them. Commit what changed as one Conventional Commit (`style: ...` or `refactor: ...`). Nothing to clean means nothing to commit. Report how many comments you removed in \"removedComments\"."
+            }
+          ]
+        },
+        "gates": {
+          "maxFixes": 2,
+          "commands": []
+        },
+        "pr": {
+          "maxResolves": 2
+        },
+        "ci": {
+          "timeoutMin": 180,
+          "pollSec": 60,
+          "maxRounds": 3,
+          "maxReruns": 1,
+          "commands": []
+        },
+        "review": {
+          "maxRounds": 3,
+          "afterHumanChanges": false
+        },
+        "qa": {
+          "agent": true,
+          "maxRounds": 3,
+          "commands": []
+        },
+        "merge": {
+          "auto": false
+        },
+        "closeout": {
+          "commands": []
+        }
+      }
+    },
+    "docs": {
+      "stages": {
+        "setup": {
+          "commands": []
+        },
+        "implement": {},
+        "gates": {
+          "maxFixes": 2,
+          "commands": []
+        },
+        "pr": {
+          "maxResolves": 2
+        },
+        "ci": {
+          "timeoutMin": 180,
+          "pollSec": 60,
+          "maxRounds": 3,
+          "maxReruns": 1,
+          "commands": []
+        },
+        "merge": {
+          "auto": false
+        },
+        "closeout": {
+          "commands": []
+        }
+      }
+    },
+    "refactor": {
+      "stages": {
+        "setup": {
+          "commands": []
+        },
+        "pin": {
+          "maxRetries": 1
+        },
+        "design": {
+          "maxUnits": 10,
+          "humanReview": true,
+          "mockups": false,
+          "graph": true
+        },
+        "implement": {},
+        "cleanup": {
+          "steps": [
+            {
+              "name": "unslop",
+              "kind": "agent",
+              "prompt": "# Unslop the diff\n\n{{task}}\n\nClean the prose this branch adds against {{base}} (`git diff {{base}}...HEAD`): comments, docs, strings, commit-worthy text. Do not change behavior, do not touch code outside the diff, keep every test.\n\n{{brief}}\n\nRun the unslop skill over the diff. If it is not available here, apply its rules yourself: cut AI vocabulary, filler, em dashes, curly quotes, chatbot phrases, bold labels that restate their line and decorative emojis.\n\nDo not run auto-fixers, linters or test suites: the gates run them. Commit what changed as one Conventional Commit (`style: ...`). Nothing to clean means nothing to commit."
+            },
+            {
+              "name": "no-comments",
+              "kind": "agent",
+              "prompt": "# Remove the comments the diff adds\n\n{{task}}\n\nGo over the diff against {{base}} (`git diff {{base}}...HEAD`). Do not change behavior, do not touch code outside the diff, keep every test.\n\n{{brief}}\n\nRun the no-comments skill (comment-sicko) over the diff and fix its accepted findings. Unattended: when it offers to encode a constraint as a lint or a test, decline and delete the comment instead.\n\nIf the skill is not available here, apply its rule yourself: delete every comment the diff adds unless it explains a hack that is not clear from the code; never comment what the code already says.\n\nDo not run auto-fixers, linters or test suites: the gates run them. Commit what changed as one Conventional Commit (`style: ...` or `refactor: ...`). Nothing to clean means nothing to commit. Report how many comments you removed in \"removedComments\"."
+            }
+          ]
+        },
+        "gates": {
+          "maxFixes": 2,
+          "commands": []
+        },
+        "pr": {
+          "maxResolves": 2
+        },
+        "ci": {
+          "timeoutMin": 180,
+          "pollSec": 60,
+          "maxRounds": 3,
+          "maxReruns": 1,
+          "commands": []
+        },
+        "review": {
+          "maxRounds": 3,
+          "afterHumanChanges": false
+        },
+        "qa": {
+          "agent": true,
+          "maxRounds": 3,
+          "commands": []
+        },
+        "merge": {
+          "auto": false
+        },
+        "closeout": {
+          "commands": []
+        }
+      }
+    }
+  }
+}

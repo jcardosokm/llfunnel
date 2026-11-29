@@ -20,6 +20,10 @@ describe('llfunnel plugin', () => {
         code: '<div className="bg-white dark:bg-black" />',
         errors: [{ messageId: 'darkVariant', data: { token: 'dark:bg-black' } }],
       },
+      {
+        code: '<div className="hover:dark:text-white" />',
+        errors: [{ messageId: 'darkVariant', data: { token: 'hover:dark:text-white' } }],
+      },
     ],
   })
 
@@ -34,6 +38,10 @@ describe('llfunnel plugin', () => {
         code: '<div style={{ color: "rgba(0, 0, 0, 0.5)" }} />',
         errors: [{ messageId: 'rgba' }],
       },
+      {
+        code: '<div style={{ color: "red !important" }} />',
+        errors: [{ messageId: 'important' }],
+      },
     ],
   })
 
@@ -46,6 +54,10 @@ describe('llfunnel plugin', () => {
       },
       {
         code: 'cn("p-2", "text-slate-400")',
+        errors: [{ messageId: 'palette' }],
+      },
+      {
+        code: '<div className="hover:border-red-500" />',
         errors: [{ messageId: 'palette' }],
       },
     ],
