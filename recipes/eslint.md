@@ -35,19 +35,6 @@ Fix:
 Never: extend the palette regex to allow a family, or hide the class in a template fragment the rule cannot read.
 
 ## llfunnel/no-hardcoded-text
-Match: `No hardcoded user-facing text` on JSX text or on placeholder/title/aria-label/alt/label.
-Fix:
-1. Add the string to the project's translation catalogue and use the key: `<button>{t('orders.save')}</button>`, `placeholder={t('orders.search')}`.
-2. Keep punctuation, numbers and symbols as they are; they carry no translation.
-Never: move the text into a constant or a variable to dodge the rule, or disable it for one file.
-
-## llfunnel/no-fetch-in-effect
-Match: `No fetch or apiClient inside useEffect`.
-Fix:
-1. Move the request into the project's query layer (RTK Query endpoint, TanStack Query hook, or an existing data hook) and read its state in the component.
-2. If the request is an action rather than data, call it from an event handler, not from an effect.
-Never: wrap the fetch in a `useCallback` or a helper defined in the component and keep calling it from the effect, and never disable the rule for a file. A helper defined outside the component and only referenced in the effect is not detected; do not rely on that.
-## llfunnel/no-hardcoded-text
 Match: `Hardcoded text "..."` or `Hardcoded <attribute> "...": move it to a translation key and pass t() instead.`
 Fix:
 1. Add the text to the translation catalogue under a key that names its place and purpose, for example `common.save` or `search.placeholder`.
