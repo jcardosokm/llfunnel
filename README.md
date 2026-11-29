@@ -57,9 +57,6 @@ parameters:
 
 `testNamespace` is optional; when set, test classes are exempt from the class rules. Every value the rules need is a parameter: no project value is compiled into the code. Include `config/parameters.neon` once before any set: it holds every default and the single schema, because PHPStan refuses to include the same file twice and keeps only one `parametersSchema` per key. A set file carries only its services.
 
-The Symfony set is included the same way with `config/symfony.neon`. Its `llfunnel.symfony` defaults follow the `Infrastructure\ApiPlatform\State` conventions; set `kernelClass` and `repositoryBaseClass` to your own classes, and override the suffix, namespace, verb, command and entity values when your layout differs.
-
-
 The DDD set uses the same `rootNamespace` and `testNamespace`, plus its own `ddd` values:
 
 ```neon
@@ -81,6 +78,10 @@ parameters:
             exemptNamespaces: [Acme\Security]
             repositoryBaseClass: Acme\Shared\Infrastructure\Doctrine\Repository\ServiceEntityRepository
 ```
+
+The Symfony set is included the same way with `config/symfony.neon`. Its `llfunnel.symfony` defaults follow the `Infrastructure\ApiPlatform\State` conventions; set `kernelClass` and `repositoryBaseClass` to your own classes, and override the suffix, namespace, verb, command and entity values when your layout differs.
+
+The PHPUnit set is `config/phpunit.neon`. It uses `testNamespace` and `llfunnel.phpunit.forbiddenAttributes`; its two rules cover one class per test and the ban on `#[AllowMockObjectsWithoutExpectations]`.
 
 The package is a `phpstan-extension`, but it ships no `phpstan.neon` or `phpstan.neon.dist` at its root (llfunnel's own analysis uses `phpstan-dist.neon`), so `phpstan/extension-installer` never turns a set on by surprise.
 
