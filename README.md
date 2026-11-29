@@ -213,6 +213,21 @@ npx llfunnel check no-emojis --include src --include docs --exclude src/vendor
 
 One line per failure, naming the rule and the fix; exit 1 when anything fails.
 
+## Compatibility
+
+The package is tested against both ends of its declared peer ranges, not only the versions llfunnel develops on. CI packs the tarball and installs it into a throwaway consumer for each combination:
+
+| ESLint | TypeScript |
+|---|---|
+| 10.0 | 5.8 |
+| 10.0 | 6.0 |
+| latest 10.x | 5.8 |
+| latest 10.x | 6.0 |
+
+Each combination runs a real `eslint` with `llfunnelPreset` and `llfunnelCore` and must report the core rules, runs `llfunnel list`, and imports the stylelint config. One extra run installs no stylelint, because it is an optional peer.
+
+The TypeScript ceiling follows typescript-eslint: today it is `<6.1`, so TypeScript 7 is not claimed until the parser supports it. The ESLint range is 10 only; the plugins the preset owns do not all support 9.
+
 ## Recipes
 
 `recipes/<tool>.md` holds one fix recipe per rule id, in the format the `recipe.sh` fix-recipe libraries use (`Match:`, `Fix:`, `Never:`). A project's own section with the same id replaces the package's.

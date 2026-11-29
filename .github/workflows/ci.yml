@@ -48,3 +48,45 @@ jobs:
         run: npm run test
       - name: Build
         run: npm run build
+
+  compat:
+    name: compat eslint ${{ matrix.eslint }} ts ${{ matrix.typescript }}${{ matrix.stylelint == false && ' (no stylelint)' || '' }}
+    runs-on: [self-hosted, fast]
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - eslint: '10.0.0'
+            typescript: '5.8.3'
+          - eslint: '10.0.0'
+            typescript: '6.0.3'
+          - eslint: '10.16.0'
+            typescript: '5.8.3'
+          - eslint: '10.16.0'
+            typescript: '6.0.3'
+          - eslint: '10.16.0'
+            typescript: '6.0.3'
+            stylelint: false
+    defaults:
+      run:
+        working-directory: js
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.13.1
+      - name: Install
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Pack and install into a consumer
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TARBALL=$(npm pack --silent | tail -1)
+          node scripts/compat.mjs \
+            --eslint '${{ matrix.eslint }}' \
+            --typescript '${{ matrix.typescript }}' \
+            --tarball "$PWD/$TARBALL" \
+            ${{ matrix.stylelint == false && '--no-stylelint' || '' }}
