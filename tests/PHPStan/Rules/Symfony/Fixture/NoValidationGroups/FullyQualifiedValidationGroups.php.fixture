@@ -1,0 +1,11 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Acme\Order\Application\Command\CreateOrder;
+
+final class FullyQualifiedValidationGroups
+{
+    #[\Symfony\Component\Validator\Constraints\Length(min: 2, groups: ['create'])]
+    public string $fullyQualified = '';
+}

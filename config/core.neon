@@ -1,8 +1,5 @@
-includes:
-    - parameters.neon
-
 services:
-    -
+    llfunnel.projectNamespace:
         class: Llfunnel\PHPStan\Support\ProjectNamespace
         arguments:
             rootNamespace: %llfunnel.rootNamespace%

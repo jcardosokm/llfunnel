@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Acme\Catalog\Infrastructure\ApiPlatform\State\Provider;
+
+use ApiPlatform\Metadata\Operation;
+
+final class IndirectProviderWithoutDocblock extends AbstractBaseProvider
+{
+    public function provide(Operation $operation, array $uriVariables = [], array $context = []): object|null
+    {
+        return null;
+    }
+}

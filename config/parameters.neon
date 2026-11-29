@@ -16,6 +16,55 @@ parameters:
                     - Domain\ValueObject
                 mutableClassAttributes:
                     - Doctrine\ORM\Mapping\Entity
+        symfony:
+            processorSuffixes:
+                - Processor
+            processorNamespaces:
+                - Infrastructure\ApiPlatform\State\Processor
+            processorCrudPrefixes:
+                - Create
+                - Update
+                - Delete
+            processorActionVerbs:
+                - Abort
+                - Accept
+                - Activate
+                - Advance
+                - Batch
+                - Change
+                - Complete
+                - Decline
+                - Edit
+                - Extend
+                - Import
+                - Initiate
+                - Invite
+                - Mark
+                - Move
+                - Register
+                - Reorder
+                - Request
+                - Resend
+                - Reset
+                - Restore
+                - Send
+                - Set
+                - Store
+                - Subscribe
+                - Transition
+                - Unsubscribe
+                - Upload
+                - Validate
+                - Verify
+            providerSuffixes:
+                - Provider
+            providerNamespaces:
+                - Infrastructure\ApiPlatform\State\Provider
+            resourceNamespace: Infrastructure\ApiPlatform
+            commandNamespace: Application\Command
+            entityNamespace: Domain\Entity
+            repositoryBaseClass: null
+            kernelClass: null
 
 parametersSchema:
     llfunnel: structure([
@@ -28,5 +77,18 @@ parametersSchema:
                 readonlyNamespaceSegments: listOf(string())
                 mutableClassAttributes: listOf(string())
             ])
+        ])
+        symfony: structure([
+            processorSuffixes: listOf(string())
+            processorNamespaces: listOf(string())
+            processorCrudPrefixes: listOf(string())
+            processorActionVerbs: listOf(string())
+            providerSuffixes: listOf(string())
+            providerNamespaces: listOf(string())
+            resourceNamespace: string()
+            commandNamespace: string()
+            entityNamespace: string()
+            repositoryBaseClass: schema(string(), nullable())
+            kernelClass: schema(string(), nullable())
         ])
     ])
