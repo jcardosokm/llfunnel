@@ -1,3 +1,4 @@
+export { llfunnelCore, type CoreOptions, type CoreRuleOptions } from './core.js'
 export { llfunnelPreset, reactHooksAuthoritative, type PresetOptions } from './preset.js'
 export { plugin, rules } from './plugin/index.js'
 export { sharedStylelintConfig, type StylelintConfig, type StylelintOptions } from './stylelint/index.js'
