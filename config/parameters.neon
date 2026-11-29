@@ -16,6 +16,19 @@ parameters:
                     - Domain\ValueObject
                 mutableClassAttributes:
                     - Doctrine\ORM\Mapping\Entity
+        ddd:
+            layers:
+                application: Application
+                domain: Domain
+                infrastructure: Infrastructure
+            forbiddenDomainPrefixes:
+                - ApiPlatform
+                - Symfony\Component\HttpFoundation
+                - Symfony\Component\HttpKernel
+            forbiddenApplicationPrefixes:
+                - ApiPlatform
+            exemptNamespaces: []
+            repositoryBaseClass: null
 
 parametersSchema:
     llfunnel: structure([
@@ -28,5 +41,16 @@ parametersSchema:
                 readonlyNamespaceSegments: listOf(string())
                 mutableClassAttributes: listOf(string())
             ])
+        ])
+        ddd: structure([
+            layers: structure([
+                application: string()
+                domain: string()
+                infrastructure: string()
+            ])
+            forbiddenDomainPrefixes: listOf(string())
+            forbiddenApplicationPrefixes: listOf(string())
+            exemptNamespaces: listOf(string())
+            repositoryBaseClass: schema(string(), nullable())
         ])
     ])

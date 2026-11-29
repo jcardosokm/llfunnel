@@ -2,7 +2,9 @@ includes:
     - vendor/phpstan/phpstan-strict-rules/rules.neon
     - vendor/phpstan/phpstan-phpunit/extension.neon
     - vendor/phpstan/phpstan-phpunit/rules.neon
+    - config/parameters.neon
     - config/core.neon
+    - config/ddd.neon
 
 parameters:
     level: max

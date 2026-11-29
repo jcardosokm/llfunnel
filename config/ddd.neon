@@ -1,0 +1,23 @@
+services:
+    llfunnel.projectNamespace:
+        class: Llfunnel\PHPStan\Support\ProjectNamespace
+        arguments:
+            rootNamespace: %llfunnel.rootNamespace%
+            testNamespace: %llfunnel.testNamespace%
+    -
+        class: Llfunnel\PHPStan\Rules\Ddd\AllowedRepositoryResolver
+        arguments:
+            repositoryBaseClass: %llfunnel.ddd.repositoryBaseClass%
+    -
+        class: Llfunnel\PHPStan\Rules\Ddd\DomainLayerImportValidator
+        arguments:
+            forbiddenDomainPrefixes: %llfunnel.ddd.forbiddenDomainPrefixes%
+            forbiddenApplicationPrefixes: %llfunnel.ddd.forbiddenApplicationPrefixes%
+            infrastructureLayer: %llfunnel.ddd.layers.infrastructure%
+    -
+        class: Llfunnel\PHPStan\Rules\Ddd\DisallowDomainLayerForbiddenImportsRule
+        arguments:
+            projectNamespace: @llfunnel.projectNamespace
+            layers: %llfunnel.ddd.layers%
+            exemptNamespaces: %llfunnel.ddd.exemptNamespaces%
+        tags: [phpstan.rules.rule]
