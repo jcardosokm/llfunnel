@@ -37,7 +37,7 @@ class RecipesCoverageTest extends TestCase
         $iterator    = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($directory));
 
         foreach ($iterator as $file) {
-            if ($file->isFile() === false || $file->getExtension() !== 'php') {
+            if ($file instanceof \SplFileInfo === false || $file->isFile() === false || $file->getExtension() !== 'php') {
                 continue;
             }
 

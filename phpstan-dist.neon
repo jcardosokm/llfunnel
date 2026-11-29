@@ -4,6 +4,7 @@ includes:
     - vendor/phpstan/phpstan-phpunit/rules.neon
     - config/parameters.neon
     - config/core.neon
+    - config/ddd.neon
 
 parameters:
     level: max

@@ -21,6 +21,19 @@ parameters:
             testClassSuffix: Test
             forbiddenAttributes:
                 - PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations
+        ddd:
+            layers:
+                application: Application
+                domain: Domain
+                infrastructure: Infrastructure
+            forbiddenDomainPrefixes:
+                - ApiPlatform
+                - Symfony\Component\HttpFoundation
+                - Symfony\Component\HttpKernel
+            forbiddenApplicationPrefixes:
+                - ApiPlatform
+            exemptNamespaces: []
+            repositoryBaseClass: null
 
 parametersSchema:
     llfunnel: structure([
@@ -38,5 +51,16 @@ parametersSchema:
             unitTestNamespaceSegment: string()
             testClassSuffix: string()
             forbiddenAttributes: listOf(string())
+        ])
+        ddd: structure([
+            layers: structure([
+                application: string()
+                domain: string()
+                infrastructure: string()
+            ])
+            forbiddenDomainPrefixes: listOf(string())
+            forbiddenApplicationPrefixes: listOf(string())
+            exemptNamespaces: listOf(string())
+            repositoryBaseClass: schema(string(), nullable())
         ])
     ])

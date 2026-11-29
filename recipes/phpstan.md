@@ -54,3 +54,12 @@ Fix:
 2. When the mock asserts nothing, remove it: delete the attribute and its `use` import, and replace the mock with a stub from `createStub()`, a hand-written fake, or the real collaborator.
 3. Re-run PHPUnit and PHPStan on the file.
 Never: move the attribute to the method or a parent test class, replace it with another blanket mock setting, or silence PHPUnit's unused-mock notice in `phpunit.xml`.
+## llfunnel.disallowDomainLayerForbiddenImports
+Match: `Domain layer must not import "..."` or `Application layer must not import "..."`.
+Fix:
+1. Domain importing API Platform: move API Platform metadata and attributes to the resource in Infrastructure.
+2. Domain importing Infrastructure: define an interface in Domain and implement it in Infrastructure, or move the logic to Infrastructure. The only allowed Infrastructure import in Domain is the entity's own `repositoryClass` named in `#[ORM\Entity(repositoryClass:)]`.
+3. Domain importing HttpFoundation or HttpKernel: move HTTP and transport handling to Infrastructure; type file properties with `\SplFileInfo` or a Domain value object instead of an HTTP upload class.
+4. Application importing API Platform: move API Platform logic to a processor, provider or controller in Infrastructure.
+5. Re-run PHPStan on the file the message names.
+Never: add a suppression or baseline entry, widen `forbiddenDomainPrefixes` or `forbiddenApplicationPrefixes`, or move an Infrastructure class into Domain to silence the finding.
