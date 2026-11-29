@@ -56,7 +56,7 @@ parameters:
 
 `testNamespace` is optional; when set, test classes are exempt from the class rules. Every value the rules need is a parameter: no project value is compiled into the code. The schema for each set is in `config/parameters.neon`.
 
-The package is a `phpstan-extension`, but it deliberately does not ship a `phpstan.neon` at the root, so `phpstan/extension-installer` never turns a set on by surprise.
+The package is a `phpstan-extension`, but it ships no `phpstan.neon` or `phpstan.neon.dist` at its root (llfunnel's own analysis uses `phpstan-dist.neon`), so `phpstan/extension-installer` never turns a set on by surprise.
 
 ## npm
 
