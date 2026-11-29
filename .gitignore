@@ -3,3 +3,5 @@
 /js/node_modules/
 /js/dist/
 /.phpunit.result.cache
+/js/recipes/
+/js/*.tgz
