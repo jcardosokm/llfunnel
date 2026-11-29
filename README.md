@@ -35,6 +35,7 @@ Include a set in PHPStan and set its parameters:
 
 ```neon
 includes:
+    - vendor/jcardosokm/llfunnel/config/parameters.neon
     - vendor/jcardosokm/llfunnel/config/core.neon
 
 parameters:
@@ -54,7 +55,7 @@ parameters:
                     - Doctrine\ORM\Mapping\Entity
 ```
 
-`testNamespace` is optional; when set, test classes are exempt from the class rules. Every value the rules need is a parameter: no project value is compiled into the code. The schema for each set is in `config/parameters.neon`.
+`testNamespace` is optional; when set, test classes are exempt from the class rules. Every value the rules need is a parameter: no project value is compiled into the code. Include `config/parameters.neon` once before any set: it holds every default and the single schema, because PHPStan refuses to include the same file twice and keeps only one `parametersSchema` per key. A set file carries only its services.
 
 The package is a `phpstan-extension`, but it ships no `phpstan.neon` or `phpstan.neon.dist` at its root (llfunnel's own analysis uses `phpstan-dist.neon`), so `phpstan/extension-installer` never turns a set on by surprise.
 
