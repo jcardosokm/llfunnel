@@ -1,0 +1,44 @@
+services:
+    llfunnel.projectNamespace:
+        class: Llfunnel\PHPStan\Support\ProjectNamespace
+        arguments:
+            rootNamespace: %llfunnel.rootNamespace%
+            testNamespace: %llfunnel.testNamespace%
+    -
+        class: Llfunnel\PHPStan\Rules\Symfony\ProcessorNamingAndLocationRule
+        arguments:
+            suffixes: %llfunnel.symfony.processorSuffixes%
+            namespaces: %llfunnel.symfony.processorNamespaces%
+            crudPrefixes: %llfunnel.symfony.processorCrudPrefixes%
+            actionVerbs: %llfunnel.symfony.processorActionVerbs%
+            resourceNamespace: %llfunnel.symfony.resourceNamespace%
+        tags: [phpstan.rules.rule]
+    -
+        class: Llfunnel\PHPStan\Rules\Symfony\ProviderNamingAndLocationRule
+        arguments:
+            suffixes: %llfunnel.symfony.providerSuffixes%
+            namespaces: %llfunnel.symfony.providerNamespaces%
+            resourceNamespace: %llfunnel.symfony.resourceNamespace%
+        tags: [phpstan.rules.rule]
+    -
+        class: Llfunnel\PHPStan\Rules\Symfony\StateMethodInheritDocRule
+        tags: [phpstan.rules.rule]
+    -
+        class: Llfunnel\PHPStan\Rules\Symfony\NoValidationGroupsRule
+        tags: [phpstan.rules.rule]
+    -
+        class: Llfunnel\PHPStan\Rules\Symfony\NoAssertValidOnEntityCommandPropertyRule
+        arguments:
+            commandNamespace: %llfunnel.symfony.commandNamespace%
+            entityNamespace: %llfunnel.symfony.entityNamespace%
+        tags: [phpstan.rules.rule]
+    -
+        class: Llfunnel\PHPStan\Rules\Symfony\NoThinFindWrapperRule
+        arguments:
+            repositoryBaseClass: %llfunnel.symfony.repositoryBaseClass%
+        tags: [phpstan.rules.rule]
+    -
+        class: Llfunnel\PHPStan\Rules\Symfony\KernelPhpConfigOnlyRule
+        arguments:
+            kernelClass: %llfunnel.symfony.kernelClass%
+        tags: [phpstan.rules.rule]

@@ -11,7 +11,10 @@
     "doctrine/orm": "^3.5",
     "phpstan/phpstan-phpunit": "^2.0",
     "phpstan/phpstan-strict-rules": "^2.0",
-    "phpunit/phpunit": "^13.4"
+    "phpunit/phpunit": "^13.4",
+    "symfony/dependency-injection": "^8.2",
+    "symfony/routing": "^8.2",
+    "symfony/validator": "^8.2"
   },
   "autoload": {
     "psr-4": {
