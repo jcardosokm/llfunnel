@@ -1,0 +1,17 @@
+services:
+    llfunnel.projectNamespace:
+        class: Llfunnel\PHPStan\Support\ProjectNamespace
+        arguments:
+            rootNamespace: %llfunnel.rootNamespace%
+            testNamespace: %llfunnel.testNamespace%
+    -
+        class: Llfunnel\PHPStan\Rules\Phpunit\TestClassCoversOneClassRule
+        arguments:
+            unitTestNamespaceSegment: %llfunnel.phpunit.unitTestNamespaceSegment%
+            testClassSuffix: %llfunnel.phpunit.testClassSuffix%
+        tags: [phpstan.rules.rule]
+    -
+        class: Llfunnel\PHPStan\Rules\Phpunit\AllowMockObjectsWithoutExpectationsRule
+        arguments:
+            forbiddenAttributes: %llfunnel.phpunit.forbiddenAttributes%
+        tags: [phpstan.rules.rule]

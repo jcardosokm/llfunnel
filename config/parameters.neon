@@ -16,6 +16,11 @@ parameters:
                     - Domain\ValueObject
                 mutableClassAttributes:
                     - Doctrine\ORM\Mapping\Entity
+        phpunit:
+            unitTestNamespaceSegment: Unit
+            testClassSuffix: Test
+            forbiddenAttributes:
+                - PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations
 
 parametersSchema:
     llfunnel: structure([
@@ -28,5 +33,10 @@ parametersSchema:
                 readonlyNamespaceSegments: listOf(string())
                 mutableClassAttributes: listOf(string())
             ])
+        ])
+        phpunit: structure([
+            unitTestNamespaceSegment: string()
+            testClassSuffix: string()
+            forbiddenAttributes: listOf(string())
         ])
     ])

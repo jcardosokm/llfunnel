@@ -28,7 +28,7 @@
     "platform-check": false
   },
   "scripts": {
-    "check:phpstan": "@php -dxdebug.mode=off vendor/bin/phpstan analyse --memory-limit=1G",
+    "check:phpstan": "@php -dxdebug.mode=off vendor/bin/phpstan analyse -c phpstan-dist.neon --memory-limit=1G",
     "test": "phpunit"
   }
 }

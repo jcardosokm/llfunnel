@@ -1,0 +1,9 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Llfunnel\Tests\Unit\Fixture\TestClassCoversOneClass;
+
+final class NonTestHelper
+{
+}

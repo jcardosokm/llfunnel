@@ -1,0 +1,14 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Llfunnel\Tests\Unit\Fixture\TestClassCoversOneClass\Nested;
+
+use Acme\Fixture\TestClassCoversOneClass\Foo;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\TestCase;
+
+#[CoversClass(Foo::class)]
+final class WrongNamespaceFooTest extends TestCase
+{
+}

@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Llfunnel\Tests\Unit\Fixture\AllowMockObjectsWithoutExpectations;
+
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
+use PHPUnit\Framework\TestCase;
+
+final class MethodLevelAttributeTest extends TestCase
+{
+    #[AllowMockObjectsWithoutExpectations]
+    public function testSomething(): void
+    {
+        self::assertTrue(true);
+    }
+}

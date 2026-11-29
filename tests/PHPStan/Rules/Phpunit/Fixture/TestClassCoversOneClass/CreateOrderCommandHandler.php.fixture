@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Llfunnel\Tests\Unit\Fixture\TestClassCoversOneClass;
+
+use Acme\Fixture\TestClassCoversOneClass\CreateOrderCommand;
+use Acme\Fixture\TestClassCoversOneClass\CreateOrderCommandHandler;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\TestCase;
+
+#[CoversClass(CreateOrderCommand::class)]
+#[CoversClass(CreateOrderCommandHandler::class)]
+final class CreateOrderCommandHandlerTest extends TestCase
+{
+}

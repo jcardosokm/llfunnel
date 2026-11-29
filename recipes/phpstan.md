@@ -37,3 +37,20 @@ Fix:
 2. `must be declared readonly`: the namespace is a readonly role (commands, processors, providers, value objects by default). Add `readonly` to the class and drop the now redundant `readonly` on its properties. If a property must change after construction, the class is in the wrong role: move it.
 3. `must not be declared readonly`: the class carries a mutable attribute such as `#[ORM\Entity]`. Remove `readonly` from the class; keep individual properties `readonly` only where the ORM allows it.
 Never: add a suppression or baseline entry, restore `final`, or narrow `llfunnel.core.classDesign` parameters to exempt one class.
+
+## llfunnel.testClassCoversOneClass
+Match: `Test class ... must declare exactly one #[CoversClass] attribute`, `... declares ... #[CoversClass] attributes, but only 1 is allowed`, `... declares ... #[CoversClass] attributes, but a *CommandHandlerTest may cover at most ...`, `... cannot combine #[CoversNothing] with #[CoversClass]`, `... covers ..., so it must be named and located at ...`, `... covers ... outside the ... namespace` or `... may only pair its *CommandHandler with its matching *Command`.
+Fix:
+1. Declare exactly one `#[CoversClass(Target::class)]` for the production class the test exercises. Name the test `{Target}Test` and place it in the unit test namespace at the path that mirrors the target's namespace.
+2. A `*CommandHandlerTest` may add one more `#[CoversClass]` for its matching `*Command`; any other second target belongs in its own `{Target}Test`.
+3. A test that covers no production class declares `#[CoversNothing]` instead, and so does a test for a vendor class: `#[CoversClass]` is for the project's own classes.
+4. Re-run PHPStan on the renamed or moved file.
+Never: add a suppression or baseline entry, cover several unrelated classes in one test, or leave a test outside the mirrored namespace.
+
+## llfunnel.allowMockObjectsWithoutExpectations
+Match: `#[AllowMockObjectsWithoutExpectations] is not allowed; give the mock an expectation or drop the attribute and mock only what the test asserts on.`
+Fix:
+1. Give the mock the expectation the test relies on: `$mock->expects(self::once())->method('...')` with the arguments and result the test checks.
+2. When the mock asserts nothing, remove it: delete the attribute and its `use` import, and replace the mock with a stub from `createStub()`, a hand-written fake, or the real collaborator.
+3. Re-run PHPUnit and PHPStan on the file.
+Never: move the attribute to the method or a parent test class, replace it with another blanket mock setting, or silence PHPUnit's unused-mock notice in `phpunit.xml`.
