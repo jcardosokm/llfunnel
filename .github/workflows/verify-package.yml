@@ -1,0 +1,35 @@
+name: Verify package
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to install from GitHub Packages
+        required: true
+        default: 0.1.0
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  install:
+    name: npm install
+    runs-on: [self-hosted, fast]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.13.1
+          registry-url: https://npm.pkg.github.com
+          scope: '@jcardosokm'
+      - name: Install and import
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          mkdir consumer && cd consumer
+          npm init -y >/dev/null
+          npm install --save-dev "@jcardosokm/llfunnel@$VERSION"
+          node --input-type=module -e "const m = await import('@jcardosokm/llfunnel'); const p = m.llfunnelPreset({ tailwindCss: 'x.css', tsconfigRootDir: process.cwd() }); if (!Array.isArray(p)) process.exit(1); console.log('import ok:', Object.keys(m).join(', '))"
+          npx llfunnel list
