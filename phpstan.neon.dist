@@ -1,0 +1,18 @@
+includes:
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+    - vendor/phpstan/phpstan-phpunit/rules.neon
+    - config/core.neon
+
+parameters:
+    level: max
+    tmpDir: .cache/phpstan
+    treatPhpDocTypesAsCertain: false
+    paths:
+        - src
+        - tests
+    excludePaths:
+        - tests/PHPStan/Rules/*/Fixture/*
+    llfunnel:
+        rootNamespace: Llfunnel
+        testNamespace: Llfunnel\Tests

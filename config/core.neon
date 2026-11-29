@@ -1,0 +1,30 @@
+includes:
+    - parameters.neon
+
+services:
+    -
+        class: Llfunnel\PHPStan\Support\ProjectNamespace
+        arguments:
+            rootNamespace: %llfunnel.rootNamespace%
+            testNamespace: %llfunnel.testNamespace%
+    -
+        class: Llfunnel\PHPStan\Rules\Core\ExplicitNegationRule
+        tags: [phpstan.rules.rule]
+    -
+        class: Llfunnel\PHPStan\Rules\Core\MultiLineDeclarationDocblockRule
+        tags: [phpstan.rules.rule]
+    -
+        class: Llfunnel\PHPStan\Rules\Core\NoPhpmdSuppressionRule
+        tags: [phpstan.rules.rule]
+    -
+        class: Llfunnel\PHPStan\Rules\Core\ForbiddenClassSuffixRule
+        arguments:
+            forbiddenSuffixes: %llfunnel.core.forbiddenClassSuffixes%
+        tags: [phpstan.rules.rule]
+    -
+        class: Llfunnel\PHPStan\Rules\Core\ClassDesignRule
+        arguments:
+            forbidFinal: %llfunnel.core.classDesign.forbidFinal%
+            readonlyNamespaceSegments: %llfunnel.core.classDesign.readonlyNamespaceSegments%
+            mutableClassAttributes: %llfunnel.core.classDesign.mutableClassAttributes%
+        tags: [phpstan.rules.rule]

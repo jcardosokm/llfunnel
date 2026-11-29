@@ -1,0 +1,48 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Llfunnel\Tests\PHPStan\Rules\Core\Fixture\MultiLineDeclarationDocblock;
+
+/** @internal */
+final class SingleLineClass
+{
+    /** @var list<string> */
+    private array $items = [];
+
+    /** @return list<string> */
+    public function getItems(): array
+    {
+        return $this->items;
+    }
+}
+
+/** @internal */
+interface SingleLineInterface
+{
+    /** @return list<string> */
+    public function listNames(): array;
+}
+
+/** @internal */
+trait SingleLineTrait
+{
+}
+
+/** @internal */
+enum SingleLineEnum: string
+{
+    case ONE = 'one';
+}
+
+/** @return list<string> */
+function singleLineFunction(): array
+{
+    return [];
+}
+
+function createAnonymousWithSingleLineDocblock(): object
+{
+    return new /** @internal */ class {
+    };
+}

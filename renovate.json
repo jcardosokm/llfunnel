@@ -1,0 +1,23 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "schedule:weekly"],
+  "prConcurrentLimit": 3,
+  "prHourlyLimit": 3,
+  "rebaseWhen": "conflicted",
+  "rangeStrategy": "bump",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 5am on monday"]
+  },
+  "packageRules": [
+    {
+      "matchPackageNames": ["*"],
+      "groupName": "weekly dependency updates",
+      "groupSlug": "weekly-dependency-updates"
+    },
+    {
+      "matchUpdateTypes": ["major"],
+      "groupName": null
+    }
+  ]
+}

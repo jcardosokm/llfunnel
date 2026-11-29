@@ -1,0 +1,34 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Llfunnel\Tests\PHPStan\Rules\Core\Fixture\ExplicitNegation;
+
+use stdClass;
+
+final class InvalidNegation
+{
+    /**
+     * @param array<string, mixed> $map
+     */
+    public function check(bool $flag, mixed $value, mixed $object, array $map, bool $left, bool $right): bool
+    {
+        if (!$flag) {
+            return false;
+        }
+
+        if (!isset($map['key'])) {
+            return false;
+        }
+
+        if (!is_array($value)) {
+            return false;
+        }
+
+        if (!$object instanceof stdClass) {
+            return false;
+        }
+
+        return !($left && $right);
+    }
+}

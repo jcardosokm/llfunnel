@@ -1,0 +1,54 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Llfunnel\Tests\PHPStan\Rules\Core\Fixture\NoPhpmdSuppression;
+
+/**
+ * @SuppressWarnings("PHPMD.TooManyPublicMethods")
+ */
+class SuppressedClass
+{
+    /**
+     * @SuppressWarnings("PHPMD.LongVariable")
+     */
+    private string $suppressedPropertyName = '';
+
+    /**
+     * @SuppressWarnings("PHPMD.UnusedFormalParameter")
+     */
+    public function suppressedMethod(string $unusedParam): string
+    {
+        return $this->suppressedPropertyName;
+    }
+}
+
+/**
+ * @SuppressWarnings("PHPMD.TooManyPublicMethods")
+ */
+interface SuppressedInterface
+{
+}
+
+/**
+ * @SuppressWarnings(PHPMD.TooManyMethods)
+ */
+trait SuppressedTrait
+{
+}
+
+/**
+ * @SuppressWarnings('PHPMD')
+ */
+enum SuppressedEnum: string
+{
+    case ONE = 'one';
+}
+
+/**
+ * @SuppressWarnings("PHPMD.ShortVariable")
+ */
+function suppressedFunction(string $x): string
+{
+    return $x;
+}

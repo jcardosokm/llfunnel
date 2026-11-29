@@ -1,0 +1,32 @@
+parameters:
+    llfunnel:
+        testNamespace: null
+        core:
+            forbiddenClassSuffixes:
+                - Manager
+                - Helper
+                - Util
+                - Utils
+            classDesign:
+                forbidFinal: true
+                readonlyNamespaceSegments:
+                    - Application\Command
+                    - State\Processor
+                    - State\Provider
+                    - Domain\ValueObject
+                mutableClassAttributes:
+                    - Doctrine\ORM\Mapping\Entity
+
+parametersSchema:
+    llfunnel: structure([
+        rootNamespace: string()
+        testNamespace: schema(string(), nullable())
+        core: structure([
+            forbiddenClassSuffixes: listOf(string())
+            classDesign: structure([
+                forbidFinal: bool()
+                readonlyNamespaceSegments: listOf(string())
+                mutableClassAttributes: listOf(string())
+            ])
+        ])
+    ])
