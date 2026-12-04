@@ -1,23 +1,43 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "schedule:weekly"],
+  "extends": [
+    "config:recommended"
+  ],
+  "timezone": "Europe/Amsterdam",
+  "schedule": [
+    "after 3am and before 8am"
+  ],
   "prConcurrentLimit": 3,
   "prHourlyLimit": 3,
   "rebaseWhen": "conflicted",
   "rangeStrategy": "bump",
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 5am on monday"]
+    "automerge": true
   },
+  "ignoreDeps": [
+    "jsdom"
+  ],
   "packageRules": [
     {
-      "matchPackageNames": ["*"],
-      "groupName": "weekly dependency updates",
-      "groupSlug": "weekly-dependency-updates"
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "automerge": true
     },
     {
-      "matchUpdateTypes": ["major"],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "groupName": null
+    },
+    {
+      "description": "Hold PHP at 8.5 until ext-amqp supports 8.6",
+      "matchPackageNames": [
+        "php"
+      ],
+      "allowedVersions": "<8.6.0"
     }
   ]
 }
