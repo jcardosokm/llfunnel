@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Llfunnel\Tests\PHPStan\Rules\Core\Fixture\NoEmptyArrayComparison;
+
+final class InvalidStrictComparison
+{
+    public function check(array $items, mixed $value): bool
+    {
+        if ($items === []) {
+            return true;
+        }
+
+        if ([] === $items) {
+            return true;
+        }
+
+        if ($value !== []) {
+            return true;
+        }
+
+        if ([] !== $value) {
+            return true;
+        }
+
+        return false;
+    }
+}

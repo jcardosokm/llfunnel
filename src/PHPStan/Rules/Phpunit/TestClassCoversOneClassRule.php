@@ -79,7 +79,7 @@ readonly class TestClassCoversOneClassRule implements Rule
         $testClassName                = $classReflection->getName();
 
         if ($hasCoversNothing) {
-            return $covered === []
+            return count($covered) === 0
                 ? []
                 : [$this->error(sprintf(
                     'Test class %s cannot combine #[CoversNothing] with #[CoversClass]; '
@@ -88,7 +88,7 @@ readonly class TestClassCoversOneClassRule implements Rule
                 ))];
         }
 
-        if ($covered === []) {
+        if (count($covered) === 0) {
             return [$this->error(sprintf(
                 'Test class %s must declare exactly one #[CoversClass] attribute (or #[CoversNothing] if it covers no class).',
                 $testClassName,

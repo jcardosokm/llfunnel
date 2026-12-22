@@ -120,3 +120,11 @@ Fix:
 2. Convert the imported `*.yaml` and `*.yml` files to PHP returning a configurator closure.
 3. Re-run PHPStan on the kernel.
 Never: keep a YAML import behind a variable, move imports out of the kernel to dodge the rule, or add a suppression.
+
+## llfunnel.noEmptyArrayComparison
+Match: `Comparing to an empty array is not allowed; use count() === 0 instead.` or the `count() !== 0` variant.
+Fix:
+1. Replace `$x === []` with `count($x) === 0` and `$x !== []` with `count($x) !== 0`.
+2. For `== []` and `!= []`, narrow the value to an array first, then use the count comparison.
+3. Re-run PHPStan on the file the message names.
+Never: add `@phpstan-ignore`, an `ignoreErrors` entry or a baseline entry, or swap `[]` for `array()` or `empty()`.

@@ -14,6 +14,9 @@ services:
         class: Llfunnel\PHPStan\Rules\Core\NoPhpmdSuppressionRule
         tags: [phpstan.rules.rule]
     -
+        class: Llfunnel\PHPStan\Rules\Core\NoEmptyArrayComparisonRule
+        tags: [phpstan.rules.rule]
+    -
         class: Llfunnel\PHPStan\Rules\Core\ForbiddenClassSuffixRule
         arguments:
             forbiddenSuffixes: %llfunnel.core.forbiddenClassSuffixes%

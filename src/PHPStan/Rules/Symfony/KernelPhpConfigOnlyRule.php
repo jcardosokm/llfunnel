@@ -116,7 +116,7 @@ readonly class KernelPhpConfigOnlyRule implements Rule
     private function endsWithPhpExtension(Expr $expr, Scope $scope): bool
     {
         $constantStrings = $scope->getType($expr)->getConstantStrings();
-        if ($constantStrings !== []) {
+        if (count($constantStrings) !== 0) {
             return array_all(
                 $constantStrings,
                 static fn(ConstantStringType $constantString): bool => str_ends_with($constantString->getValue(), '.php'),
@@ -127,7 +127,7 @@ readonly class KernelPhpConfigOnlyRule implements Rule
             return $this->endsWithPhpExtension($expr->right, $scope);
         }
 
-        if ($expr instanceof InterpolatedString && $expr->parts !== []) {
+        if ($expr instanceof InterpolatedString && count($expr->parts) !== 0) {
             $lastPart = end($expr->parts);
 
             return $lastPart instanceof InterpolatedStringPart && str_ends_with($lastPart->value, '.php');

@@ -60,7 +60,7 @@ readonly class ProcessorNamingAndLocationRule implements Rule
         $namespace       = $scope->getNamespace();
         $className       = $classReflection->getName();
 
-        if ($classReflection->isAnonymous() || $namespace === null || $this->suffixes === [] || $this->namespaces === []) {
+        if ($classReflection->isAnonymous() || $namespace === null || count($this->suffixes) === 0 || count($this->namespaces) === 0) {
             return [];
         }
 

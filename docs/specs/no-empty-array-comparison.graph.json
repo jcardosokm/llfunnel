@@ -1,0 +1,220 @@
+{
+  "nodes": [
+    {
+      "id": "NoEmptyArrayComparisonRule",
+      "name": "NoEmptyArrayComparisonRule",
+      "type": "class",
+      "file": "src/PHPStan/Rules/Core/NoEmptyArrayComparisonRule.php",
+      "status": "new",
+      "unitId": "u1",
+      "methods": [
+        {
+          "name": "getNodeType",
+          "signature": "getNodeType(): string",
+          "status": "new"
+        },
+        {
+          "name": "processNode",
+          "signature": "processNode(node: Node, scope: Scope): array",
+          "status": "new"
+        },
+        {
+          "name": "isEmptyArrayLiteral",
+          "signature": "isEmptyArrayLiteral(expr: Expr): bool",
+          "status": "new"
+        }
+      ],
+      "summary": "Core PHPStan rule that reports comparisons against an empty array literal and points to count()."
+    },
+    {
+      "id": "NoEmptyArrayComparisonRuleTest",
+      "name": "NoEmptyArrayComparisonRuleTest",
+      "type": "class",
+      "file": "tests/PHPStan/Rules/Core/NoEmptyArrayComparisonRuleTest.php",
+      "status": "new",
+      "unitId": "u1",
+      "methods": [
+        {
+          "name": "testFlagsStrictComparisonsWithEmptyArray",
+          "signature": "testFlagsStrictComparisonsWithEmptyArray(): void",
+          "status": "new"
+        },
+        {
+          "name": "testAllowsComparisonsWithoutEmptyArrayLiteral",
+          "signature": "testAllowsComparisonsWithoutEmptyArrayLiteral(): void",
+          "status": "new"
+        },
+        {
+          "name": "testFlagsLooseComparisonsAndLongArraySyntax",
+          "signature": "testFlagsLooseComparisonsAndLongArraySyntax(): void",
+          "status": "new"
+        },
+        {
+          "name": "getRule",
+          "signature": "getRule(): Rule",
+          "status": "new"
+        }
+      ],
+      "summary": "RuleTestCase that proves each reported operator and each allowed comparison."
+    },
+    {
+      "id": "InvalidStrictComparison",
+      "name": "InvalidStrictComparison",
+      "type": "class",
+      "file": "tests/PHPStan/Rules/Core/Fixture/NoEmptyArrayComparison/InvalidStrictComparison.php.fixture",
+      "status": "new",
+      "unitId": "u1",
+      "methods": [
+        {
+          "name": "check",
+          "signature": "check(items: array, value: mixed): bool",
+          "status": "new"
+        }
+      ],
+      "summary": "Fixture with === and !== comparisons against [] on both sides."
+    },
+    {
+      "id": "ValidComparison",
+      "name": "ValidComparison",
+      "type": "class",
+      "file": "tests/PHPStan/Rules/Core/Fixture/NoEmptyArrayComparison/ValidComparison.php",
+      "status": "new",
+      "unitId": "u1",
+      "methods": [
+        {
+          "name": "check",
+          "signature": "check(items: array, other: array, value: mixed): bool",
+          "status": "new"
+        }
+      ],
+      "summary": "Fixture with non-empty, variable, count() and spaceship comparisons that must stay silent."
+    },
+    {
+      "id": "InvalidLooseAndLongComparison",
+      "name": "InvalidLooseAndLongComparison",
+      "type": "class",
+      "file": "tests/PHPStan/Rules/Core/Fixture/NoEmptyArrayComparison/InvalidLooseAndLongComparison.php.fixture",
+      "status": "new",
+      "unitId": "u2",
+      "methods": [
+        {
+          "name": "check",
+          "signature": "check(items: array): bool",
+          "status": "new"
+        }
+      ],
+      "summary": "Fixture with ==, !=, array() and the double-literal comparison."
+    },
+    {
+      "id": "ProviderNamingAndLocationRule",
+      "name": "ProviderNamingAndLocationRule",
+      "type": "class",
+      "file": "src/PHPStan/Rules/Symfony/ProviderNamingAndLocationRule.php",
+      "status": "modified",
+      "unitId": "u3",
+      "methods": [
+        {
+          "name": "processNode",
+          "signature": "processNode(node: Node, scope: Scope): array",
+          "status": "modified"
+        }
+      ],
+      "summary": "Its suffix and namespace guards move from === [] to count() === 0."
+    },
+    {
+      "id": "ProcessorNamingAndLocationRule",
+      "name": "ProcessorNamingAndLocationRule",
+      "type": "class",
+      "file": "src/PHPStan/Rules/Symfony/ProcessorNamingAndLocationRule.php",
+      "status": "modified",
+      "unitId": "u3",
+      "methods": [
+        {
+          "name": "processNode",
+          "signature": "processNode(node: Node, scope: Scope): array",
+          "status": "modified"
+        }
+      ],
+      "summary": "Its suffix and namespace guards move from === [] to count() === 0."
+    },
+    {
+      "id": "KernelPhpConfigOnlyRule",
+      "name": "KernelPhpConfigOnlyRule",
+      "type": "class",
+      "file": "src/PHPStan/Rules/Symfony/KernelPhpConfigOnlyRule.php",
+      "status": "modified",
+      "unitId": "u3",
+      "methods": [
+        {
+          "name": "endsWithPhpExtension",
+          "signature": "endsWithPhpExtension(expr: Expr, scope: Scope): bool",
+          "status": "modified"
+        }
+      ],
+      "summary": "Its non-empty checks on constant strings and interpolated parts move to count() !== 0."
+    },
+    {
+      "id": "TestClassCoversOneClassRule",
+      "name": "TestClassCoversOneClassRule",
+      "type": "class",
+      "file": "src/PHPStan/Rules/Phpunit/TestClassCoversOneClassRule.php",
+      "status": "modified",
+      "unitId": "u3",
+      "methods": [
+        {
+          "name": "processNode",
+          "signature": "processNode(node: Node, scope: Scope): array",
+          "status": "modified"
+        }
+      ],
+      "summary": "Its covered-attribute guards move from === [] to count() === 0."
+    },
+    {
+      "id": "CoreSet",
+      "name": "core.neon",
+      "type": "component",
+      "file": "config/core.neon",
+      "status": "modified",
+      "unitId": "u4",
+      "methods": [],
+      "summary": "Core service set that registers the new rule with the phpstan.rules.rule tag."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "NoEmptyArrayComparisonRuleTest",
+      "target": "NoEmptyArrayComparisonRule",
+      "label": "instantiates",
+      "status": "new"
+    },
+    {
+      "id": "e2",
+      "source": "NoEmptyArrayComparisonRuleTest",
+      "target": "InvalidStrictComparison",
+      "label": "analyses",
+      "status": "new"
+    },
+    {
+      "id": "e3",
+      "source": "NoEmptyArrayComparisonRuleTest",
+      "target": "ValidComparison",
+      "label": "analyses",
+      "status": "new"
+    },
+    {
+      "id": "e4",
+      "source": "NoEmptyArrayComparisonRuleTest",
+      "target": "InvalidLooseAndLongComparison",
+      "label": "analyses",
+      "status": "new"
+    },
+    {
+      "id": "e5",
+      "source": "NoEmptyArrayComparisonRule",
+      "target": "CoreSet",
+      "label": "registered in",
+      "status": "new"
+    }
+  ]
+}

@@ -55,8 +55,8 @@ readonly class ProviderNamingAndLocationRule implements Rule
         if ($classReflection->isAnonymous()
             || $originalNode instanceof Class_ === false
             || $namespace === null
-            || $this->suffixes === []
-            || $this->namespaces === []
+            || count($this->suffixes) === 0
+            || count($this->namespaces) === 0
             || $this->projectNamespace->isProductionNamespace($namespace) === false
         ) {
             return [];

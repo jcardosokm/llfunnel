@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Llfunnel\Tests\PHPStan\Rules\Core\Fixture\NoEmptyArrayComparison;
+
+final class InvalidLooseAndLongComparison
+{
+    public function check(array $items): bool
+    {
+        $result = $items == [];
+        $result = $result || $items != [];
+        $result = $result || $items === array();
+        $result = $result || $items !== array();
+        $result = $result || [] === [];
+
+        return $result;
+    }
+}
