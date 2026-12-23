@@ -29,4 +29,4 @@ CI runs exactly that on GitHub-hosted `ubuntu-latest` runners.
 
 ## Releases
 
-`vX.Y.Z` tags publish npm to npmjs.org and are what Composer resolves. Bump both versions (root `composer.json` is versionless, tag only; `js/package.json` carries the version) before tagging.
+`vX.Y.Z` tags attach the npm tarball to a GitHub release and are what Composer resolves. Bump both versions (root `composer.json` is versionless, tag only; `js/package.json` carries the version) before tagging.

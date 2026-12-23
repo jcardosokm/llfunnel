@@ -5,15 +5,15 @@ on:
     tags: ['v*']
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  publish-npm:
-    name: npm
+  release:
+    name: GitHub release
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -24,7 +24,6 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26.13.1
-          registry-url: https://registry.npmjs.org
       - name: Check tag matches package.json
         run: |
           VERSION=$(node -p "require('./package.json').version")
@@ -34,7 +33,9 @@ jobs:
           fi
       - name: Install
         run: npm ci
-      - name: Publish
-        run: npm publish
+      - name: Pack
+        run: npm pack
+      - name: Create the release
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" jcardosokm-llfunnel-*.tgz --verify-tag --generate-notes
