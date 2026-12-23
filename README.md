@@ -3,7 +3,7 @@
 Shared rules that keep LLM-written code close to the owner's conventions. One repository, two packages versioned together:
 
 - `jcardosokm/llfunnel`: PHPStan rules, installed with Composer.
-- `@jcardosokm/llfunnel`: ESLint preset and plugin, stylelint config, CLI checks, installed from npm.
+- `@jcardosokm/llfunnel`: ESLint preset and plugin, stylelint config, CLI checks, installed with npm from a GitHub release.
 
 The PHP side ships opt-in neon sets. Including a set turns its rules on; nothing loads by itself.
 
@@ -77,11 +77,13 @@ The package is a `phpstan-extension`, but it ships no `phpstan.neon` or `phpstan
 
 ## npm
 
-The package is published to npm on every `v*` tag:
+Every `v*` tag attaches the built package to a GitHub release. Install it by URL; no token or registry setup is needed:
 
 ```bash
-npm install --save-dev @jcardosokm/llfunnel@^0.2
+npm install --save-dev https://github.com/jcardosokm/llfunnel/releases/download/v0.2.0/jcardosokm-llfunnel-0.2.0.tgz
 ```
+
+npm 12 blocks URL dependencies by default, so add `allow-remote=all` to the project's `.npmrc`. To upgrade, install the URL of the new version.
 
 ### ESLint
 

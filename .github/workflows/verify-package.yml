@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Version to install from npm
+        description: Released version to install
         required: true
         default: 0.2.0
 
@@ -26,6 +26,6 @@ jobs:
         run: |
           mkdir consumer && cd consumer
           npm init -y >/dev/null
-          npm install --save-dev "@jcardosokm/llfunnel@$VERSION"
+          npm install --save-dev "https://github.com/jcardosokm/llfunnel/releases/download/v$VERSION/jcardosokm-llfunnel-$VERSION.tgz"
           node --input-type=module -e "const m = await import('@jcardosokm/llfunnel'); const p = m.llfunnelPreset({ tailwindCss: 'x.css', tsconfigRootDir: process.cwd() }); if (!Array.isArray(p)) process.exit(1); console.log('import ok:', Object.keys(m).join(', '))"
           npx llfunnel list
