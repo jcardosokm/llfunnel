@@ -5,3 +5,5 @@
 /.phpunit.result.cache
 /js/recipes/
 /js/*.tgz
+/js/README.md
+/js/LICENSE

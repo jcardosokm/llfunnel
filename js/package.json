@@ -37,7 +37,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "prepack": "npm run build && node scripts/copy-recipes.mjs",
+    "prepack": "npm run build && node scripts/copy-package-files.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
