@@ -6,11 +6,10 @@ on:
       version:
         description: Version to install from npm
         required: true
-        default: 0.1.0
+        default: 0.2.0
 
 permissions:
   contents: read
-  packages: read
 
 jobs:
   install:
