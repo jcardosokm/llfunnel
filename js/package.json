@@ -3,14 +3,15 @@
   "version": "0.1.0",
   "description": "ESLint preset and plugin, stylelint config and CLI checks that keep LLM-written code close to the owner's conventions",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/jcardosokm/llfunnel.git",
     "directory": "js"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
   },
   "files": [
     "dist",

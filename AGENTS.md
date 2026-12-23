@@ -25,8 +25,8 @@ composer test && composer check:phpstan
 cd js && npm run check && npm run build
 ```
 
-CI runs exactly that on `[self-hosted, fast]`.
+CI runs exactly that on GitHub-hosted `ubuntu-latest` runners.
 
 ## Releases
 
-`vX.Y.Z` tags publish npm to GitHub Packages and are what Composer resolves. Bump both versions (root `composer.json` is versionless, tag only; `js/package.json` carries the version) before tagging.
+`vX.Y.Z` tags publish npm to npmjs.org and are what Composer resolves. Bump both versions (root `composer.json` is versionless, tag only; `js/package.json` carries the version) before tagging.

@@ -1,9 +1,9 @@
 # llfunnel
 
-Shared rules that keep LLM-written code close to the owner's conventions. One private repository, two packages versioned together:
+Shared rules that keep LLM-written code close to the owner's conventions. One repository, two packages versioned together:
 
 - `jcardosokm/llfunnel`: PHPStan rules, installed with Composer.
-- `@jcardosokm/llfunnel`: ESLint preset and plugin, stylelint config, CLI checks, installed from GitHub Packages.
+- `@jcardosokm/llfunnel`: ESLint preset and plugin, stylelint config, CLI checks, installed from npm.
 
 The PHP side ships opt-in neon sets. Including a set turns its rules on; nothing loads by itself.
 
@@ -16,20 +16,9 @@ The PHP side ships opt-in neon sets. Including a set turns its rules on; nothing
 
 ## Composer
 
-Add the repository and require the package:
-
 ```bash
-composer config repositories.llfunnel vcs https://github.com/jcardosokm/llfunnel
 composer require --dev jcardosokm/llfunnel:^0.1
 ```
-
-Composer authenticates the private repository with a GitHub token. Put it in `COMPOSER_AUTH` (CI) or in `~/.composer/auth.json`:
-
-```json
-{ "github-oauth": { "github.com": "ghp_..." } }
-```
-
-A token with `repo` scope is enough; for CI prefer a fine-grained token limited to `jcardosokm/llfunnel` with Contents: read.
 
 Include a set in PHPStan and set its parameters:
 
@@ -87,35 +76,11 @@ The package is a `phpstan-extension`, but it ships no `phpstan.neon` or `phpstan
 
 ## npm
 
-The package is published to GitHub Packages on every `v*` tag. Point the `@jcardosokm` scope at GitHub Packages in the consumer's `.npmrc`:
-
-```
-@jcardosokm:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-```
-
-Install:
+The package is published to npm on every `v*` tag:
 
 ```bash
 npm install --save-dev @jcardosokm/llfunnel:^0.1
 ```
-
-`NODE_AUTH_TOKEN` needs `read:packages`, and the package must grant the consumer repository access (Package settings, Manage access). A repository's own `GITHUB_TOKEN` cannot read another repository's private package unless that access is granted.
-
-### Docker
-
-`npm ci` with dev dependencies needs the token. Pass it as a BuildKit secret and never as an `ARG` or `ENV`:
-
-```dockerfile
-RUN --mount=type=secret,id=node_auth_token,env=NODE_AUTH_TOKEN \
-    npm ci
-```
-
-```bash
-docker build --secret id=node_auth_token,src="$HOME/.npm-token" .
-```
-
-Composer inside the image runs with `--no-dev`, so it needs no token: the PHP rules are a dev dependency.
 
 ### ESLint
 
@@ -231,6 +196,10 @@ The TypeScript ceiling follows typescript-eslint: today it is `<6.1`, so TypeScr
 ## Recipes
 
 `recipes/<tool>.md` holds one fix recipe per rule id, in the format the `recipe.sh` fix-recipe libraries use (`Match:`, `Fix:`, `Never:`). A project's own section with the same id replaces the package's.
+
+## License
+
+MIT, see `LICENSE`.
 
 ## Development
 

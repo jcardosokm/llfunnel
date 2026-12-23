@@ -2,7 +2,7 @@
   "name": "jcardosokm/llfunnel",
   "description": "PHPStan rules that keep LLM-written code close to the owner's conventions",
   "type": "phpstan-extension",
-  "license": "proprietary",
+  "license": "MIT",
   "require": {
     "php": ">=8.5",
     "phpstan/phpstan": "^2.3"

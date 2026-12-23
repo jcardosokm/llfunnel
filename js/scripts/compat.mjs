@@ -26,7 +26,6 @@ const consumer = mkdtempSync(join(tmpdir(), 'llfunnel-compat-'))
 
 const main = () => {
   writeFileSync(join(consumer, 'package.json'), JSON.stringify({ name: 'llfunnel-compat', private: true, type: 'module' }, null, 2))
-  writeFileSync(join(consumer, '.npmrc'), '@jcardosokm:registry=https://npm.pkg.github.com\n')
 
   const dependencies = [resolve(tarball), `eslint@${eslintVersion}`, `typescript@${typescriptVersion}`]
   if (withStylelint) dependencies.push('stylelint@18', 'stylelint-config-standard@41')

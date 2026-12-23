@@ -15,10 +15,13 @@ concurrency:
 jobs:
   php:
     name: php
-    runs-on: [self-hosted, fast]
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
       - name: Install
         run: composer install --no-interaction --no-progress
       - name: PHPUnit rule tests
@@ -28,7 +31,7 @@ jobs:
 
   js:
     name: js
-    runs-on: [self-hosted, fast]
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
       run:
@@ -51,7 +54,7 @@ jobs:
 
   compat:
     name: compat eslint ${{ matrix.eslint }} ts ${{ matrix.typescript }}${{ matrix.stylelint == false && ' (no stylelint)' || '' }}
-    runs-on: [self-hosted, fast]
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -85,8 +88,6 @@ jobs:
       - name: Build
         run: npm run build
       - name: Pack and install into a consumer
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TARBALL=$(npm pack --silent | tail -1)
           node scripts/compat.mjs \
