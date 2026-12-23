@@ -1,6 +1,6 @@
 {
   "name": "@jcardosokm/llfunnel",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "ESLint preset and plugin, stylelint config and CLI checks that keep LLM-written code close to the owner's conventions",
   "type": "module",
   "license": "MIT",

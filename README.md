@@ -17,7 +17,8 @@ The PHP side ships opt-in neon sets. Including a set turns its rules on; nothing
 ## Composer
 
 ```bash
-composer require --dev jcardosokm/llfunnel:^0.1
+composer config repositories.llfunnel vcs https://github.com/jcardosokm/llfunnel
+composer require --dev jcardosokm/llfunnel:^0.2
 ```
 
 Include a set in PHPStan and set its parameters:
@@ -79,7 +80,7 @@ The package is a `phpstan-extension`, but it ships no `phpstan.neon` or `phpstan
 The package is published to npm on every `v*` tag:
 
 ```bash
-npm install --save-dev @jcardosokm/llfunnel:^0.1
+npm install --save-dev @jcardosokm/llfunnel@^0.2
 ```
 
 ### ESLint
